@@ -10,6 +10,8 @@ body { font-family: Arial; margin: 0; background: #f5f5f5; padding-bottom: 70px;
 .header p { margin: 5px 0 0; font-size: 14px; }
 .search { margin: 15px; background: white; padding: 12px; border-radius: 25px; display: flex; justify-content: space-between; }
 .search input { border: none; outline: none; width: 90%; }
+.areas { margin: 0 15px; display: flex; gap: 8px; overflow-x: auto; }
+.areas button { background: white; border: 1px solid #FF6B00; color: #FF6B00; padding: 8px 15px; border-radius: 20px; white-space: nowrap; }
 .post { margin: 15px; }
 .post button { width: 100%; background: #25D366; color: white; border: none; padding: 15px; border-radius: 25px; font-size: 16px; font-weight: bold; }
 .job { background: white; margin: 15px; padding: 15px; border-radius: 10px; }
@@ -22,28 +24,40 @@ body { font-family: Arial; margin: 0; background: #f5f5f5; padding-bottom: 70px;
 <body>
 <div class="header">
 <h1>HustleHub</h1>
-<p>Find Work. Find Hustlers. In South Africa.</p>
+<p>Find Work. Find Hustlers. Anywhere in South Africa.</p>
 </div>
 <div class="search">
-<input placeholder="Search jobs... e.g. Cleaner, Driver">
+<input id="search" onkeyup="searchJobs()" placeholder="Search job or place... e.g. Cleaner, PMB">
 <span>🔍</span>
+</div>
+<div class="areas">
+<button onclick="filterArea('all')">All Places</button>
+<button onclick="filterArea('bulwer')">Bulwer</button>
+<button onclick="filterArea('underberg')">Underberg</button>
+<button onclick="filterArea('pmb')">PMB</button>
+<button onclick="filterArea('durban')">Durban</button>
 </div>
 <div class="post">
 <button onclick="location.href='https://wa.me/27660519341?text=Hi%20HustleHub%2C%20I%20want%20to%20post%20a%20job.%0AJob%3A%20%0APay%3A%20%0AArea%3A%20%0A%0AFrom%20HustleHub%3A%20https%3A%2F%2Fanelephoswa75-cloud.github.io%2Fhustlehub%2F'">➕ Post a Job (For Companies)</button>
 </div>
-<div class="job">
-<h3>🧹 Cleaner Needed - Durban</h3>
-<p>R150 / day | Full Time | Starts Tomorrow</p>
+<div class="job" data-area="underberg">
+<h3>🧹 Cleaner Needed - Underberg</h3>
+<p>R150 / day | Lodge | Full Time</p>
 <button onclick="alert('This job is not open yet. Real jobs coming soon on HustleHub!')">Apply Now</button>
 </div>
-<div class="job">
-<h3>🚚 Delivery Driver - Pietermaritzburg</h3>
-<p>R200 / day | Part Time | Need Licence</p>
+<div class="job" data-area="bulwer">
+<h3>🌿 Farm Helper - Bulwer</h3>
+<p>R130 / day | Full Time | Starts Monday</p>
 <button onclick="alert('This job is not open yet. Real jobs coming soon on HustleHub!')">Apply Now</button>
 </div>
-<div class="job">
-<h3>🔧 Plumber Assistant - Umlazi</h3>
-<p>R180 / day | Full Time | Experience Needed</p>
+<div class="job" data-area="pmb">
+<h3>📦 Shop Assistant - PMB</h3>
+<p>R200 / day | Part Time</p>
+<button onclick="alert('This job is not open yet. Real jobs coming soon on HustleHub!')">Apply Now</button>
+</div>
+<div class="job" data-area="durban">
+<h3>🚚 Delivery Driver - Durban</h3>
+<p>R250 / day | Need Licence</p>
 <button onclick="alert('This job is not open yet. Real jobs coming soon on HustleHub!')">Apply Now</button>
 </div>
 <div class="nav">
@@ -51,5 +65,20 @@ body { font-family: Arial; margin: 0; background: #f5f5f5; padding-bottom: 70px;
 <span>💼 Jobs</span>
 <span>👤 Profile</span>
 </div>
+<script>
+function searchJobs() {
+let input = document.getElementById('search').value.toLowerCase();
+let jobs = document.getElementsByClassName('job');
+for (let i = 0; i < jobs.length; i++) {
+jobs[i].style.display = jobs[i].innerText.toLowerCase().includes(input) ? 'block' : 'none';
+}
+}
+function filterArea(area) {
+let jobs = document.getElementsByClassName('job');
+for (let i = 0; i < jobs.length; i++) {
+jobs[i].style.display = (area == 'all' || jobs[i].dataset.area == area) ? 'block' : 'none';
+}
+}
+</script>
 </body>
 </html>
