@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HustleHub - Find Work in South Africa</title>
+<title>HustleHub - Find Work Worldwide</title>
 <style>
 body { font-family: Arial; margin: 0; background: #f5f5f5; padding-bottom: 70px; }
 .header { background: #FF6B00; color: white; padding: 20px; text-align: center; }
@@ -14,6 +14,9 @@ body { font-family: Arial; margin: 0; background: #f5f5f5; padding-bottom: 70px;
 .areas button { background: white; border: 1px solid #FF6B00; color: #FF6B00; padding: 8px 15px; border-radius: 20px; white-space: nowrap; }
 .post { margin: 15px; }
 .post button { width: 100%; background: #25D366; color: white; border: none; padding: 15px; border-radius: 25px; font-size: 16px; font-weight: bold; }
+.profile { background: white; margin: 15px; padding: 15px; border-radius: 10px; }
+.profile input { width: 95%; padding: 12px; margin: 6px 0; border: 1px solid #ddd; border-radius: 10px; }
+.profile button { width: 100%; background: #111; color: white; border: none; padding: 13px; border-radius: 20px; font-weight: bold; }
 .job { background: white; margin: 15px; padding: 15px; border-radius: 10px; }
 .job h3 { margin: 0; }
 .job p { color: #555; font-size: 14px; }
@@ -24,7 +27,7 @@ body { font-family: Arial; margin: 0; background: #f5f5f5; padding-bottom: 70px;
 <body>
 <div class="header">
 <h1>HustleHub</h1>
-<p>Find Work. Find Hustlers. Anywhere in South Africa.</p>
+<p>Find Work. Find Hustlers. Anywhere in the World.</p>
 </div>
 <div class="search">
 <input id="search" onkeyup="searchJobs()" placeholder="Search job or place... e.g. Cleaner, PMB">
@@ -36,29 +39,44 @@ body { font-family: Arial; margin: 0; background: #f5f5f5; padding-bottom: 70px;
 <button onclick="filterArea('underberg')">Underberg</button>
 <button onclick="filterArea('pmb')">PMB</button>
 <button onclick="filterArea('durban')">Durban</button>
+<button onclick="filterArea('remote')">🌍 Remote / Worldwide</button>
 </div>
 <div class="post">
-<button onclick="location.href='https://wa.me/27660519341?text=Hi%20HustleHub%2C%20I%20want%20to%20post%20a%20job.%0AJob%3A%20%0APay%3A%20%0AArea%3A%20%0A%0AFrom%20HustleHub%3A%20https%3A%2F%2Fanelephoswa75-cloud.github.io%2Fhustlehub%2F'">➕ Post a Job (For Companies)</button>
+<button onclick="location.href='https://wa.me/27660519341?text=Hi%20HustleHub%2C%20I%20want%20to%20post%20a%20job.%0AJob%3A%20%0APay%3A%20%0AArea%2FCountry%3A%20%0A%0AFrom%20HustleHub%3A%20https%3A%2F%2Fanelephoswa75-cloud.github.io%2Fhustlehub%2F'">➕ Post a Job (For Companies)</button>
+</div>
+<div class="profile" id="profileBox">
+<h3>👤 Create Your Profile</h3>
+<input id="name" placeholder="Your full name">
+<input id="skill" placeholder="Your skill e.g. Cleaner, Driver, Builder">
+<input id="area" placeholder="Your area / country e.g. Bulwer, South Africa">
+<input id="phone" placeholder="Your WhatsApp number with country code">
+<button onclick="saveProfile()">Save My Profile</button>
+<p id="saved"></p>
 </div>
 <div class="job" data-area="underberg">
 <h3>🧹 Cleaner Needed - Underberg</h3>
 <p>R150 / day | Lodge | Full Time</p>
-<button onclick="alert('This job is not open yet. Real jobs coming soon on HustleHub!')">Apply Now</button>
+<button onclick="applyJob('Cleaner - Underberg')">Apply Now</button>
 </div>
 <div class="job" data-area="bulwer">
 <h3>🌿 Farm Helper - Bulwer</h3>
 <p>R130 / day | Full Time | Starts Monday</p>
-<button onclick="alert('This job is not open yet. Real jobs coming soon on HustleHub!')">Apply Now</button>
+<button onclick="applyJob('Farm Helper - Bulwer')">Apply Now</button>
 </div>
 <div class="job" data-area="pmb">
 <h3>📦 Shop Assistant - PMB</h3>
 <p>R200 / day | Part Time</p>
-<button onclick="alert('This job is not open yet. Real jobs coming soon on HustleHub!')">Apply Now</button>
+<button onclick="applyJob('Shop Assistant - PMB')">Apply Now</button>
 </div>
 <div class="job" data-area="durban">
 <h3>🚚 Delivery Driver - Durban</h3>
 <p>R250 / day | Need Licence</p>
-<button onclick="alert('This job is not open yet. Real jobs coming soon on HustleHub!')">Apply Now</button>
+<button onclick="applyJob('Delivery Driver - Durban')">Apply Now</button>
+</div>
+<div class="job" data-area="remote">
+<h3>💻 Online Assistant - Remote Worldwide</h3>
+<p>Work from phone | Any country</p>
+<button onclick="applyJob('Online Assistant - Remote Worldwide')">Apply Now</button>
 </div>
 <div class="nav">
 <span>🏠 Home</span>
@@ -66,6 +84,29 @@ body { font-family: Arial; margin: 0; background: #f5f5f5; padding-bottom: 70px;
 <span>👤 Profile</span>
 </div>
 <script>
+function saveProfile() {
+let profile = {
+name: document.getElementById('name').value,
+skill: document.getElementById('skill').value,
+area: document.getElementById('area').value,
+phone: document.getElementById('phone').value
+};
+if (!profile.name || !profile.skill) { alert('Please fill your name and skill'); return; }
+localStorage.setItem('hustlehubProfile', JSON.stringify(profile));
+document.getElementById('saved').innerText = '✅ Profile saved: ' + profile.name + ' - ' + profile.skill;
+alert('Profile saved! Now you can Apply for jobs.');
+}
+function applyJob(job) {
+let saved = localStorage.getItem('hustlehubProfile');
+if (!saved) {
+alert('Create your profile first, then Apply.');
+document.getElementById('profileBox').scrollIntoView();
+return;
+}
+let p = JSON.parse(saved);
+let msg = 'Hi HustleHub, I want to apply for: ' + job + '\nName: ' + p.name + '\nSkill: ' + p.skill + '\nArea/Country: ' + p.area + '\nPhone: ' + p.phone + '\n\nFrom HustleHub: https://anelephoswa75-cloud.github.io/hustlehub/';
+location.href = 'https://wa.me/27660519341?text=' + encodeURIComponent(msg);
+}
 function searchJobs() {
 let input = document.getElementById('search').value.toLowerCase();
 let jobs = document.getElementsByClassName('job');
@@ -79,6 +120,13 @@ for (let i = 0; i < jobs.length; i++) {
 jobs[i].style.display = (area == 'all' || jobs[i].dataset.area == area) ? 'block' : 'none';
 }
 }
+window.onload = function() {
+let saved = localStorage.getItem('hustlehubProfile');
+if (saved) {
+let p = JSON.parse(saved);
+document.getElementById('saved').innerText = '✅ Profile saved: ' + p.name + ' - ' + p.skill;
+}
+};
 </script>
 </body>
 </html>
